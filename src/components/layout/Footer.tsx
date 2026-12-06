@@ -30,9 +30,7 @@ export function Footer() {
         </div>
       </div>
       <div className="container footer-meta">
-        <span>
-          © {new Date().getFullYear()} Wilson Barrera · {t.footer.built}
-        </span>
+        <span>© {new Date().getFullYear()} Wilson Barrera</span>
         <a href="#home" className="back-top">
           {t.footer.backTop}
         </a>

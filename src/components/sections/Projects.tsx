@@ -1,10 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowUpRight, Braces, ChevronRight, ExternalLink, X } from 'lucide-react';
+import { ArrowUpRight, Braces, ChevronRight, ExternalLink } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { usePreferences } from '../../context/preferences';
 import type { ProjectCategory } from '../../types/project';
 import { projects } from '../../data/projects';
 import { SectionHeading } from '../ui/SectionHeading';
+import { CaseStudy } from './CaseStudy';
 
 type Filter = 'All' | ProjectCategory;
 
@@ -123,9 +124,7 @@ export function Projects() {
                   <span className="art-code">
                     <Braces size={38} strokeWidth={1.2} />
                     <span>{project.title.toUpperCase()}</span>
-                    <small>
-                      {project.githubUrl ? t.projects.publicRepo : t.projects.linkUnavailable}
-                    </small>
+                    <small>{t.projects.statuses[project.status]}</small>
                     <i>
                       {project.technologies.slice(0, 2).join(' · ') || t.projects.detailsPending}
                     </i>
@@ -181,65 +180,9 @@ export function Projects() {
               if (event.target === event.currentTarget) setSelected(null);
             }}
           >
-            <motion.div
-              ref={dialogRef}
-              className="project-modal"
-              role="dialog"
-              aria-modal="true"
-              aria-labelledby="modal-title"
-              initial={{ opacity: 0, y: 18, scale: 0.98 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 12 }}
-            >
-              <button
-                ref={closeButtonRef}
-                className="icon-button modal-close"
-                onClick={() => setSelected(null)}
-                aria-label={t.projects.closeCase}
-              >
-                <X size={17} />
-              </button>
-              <p className="eyebrow">
-                <span /> {t.projects.caseEyebrow}
-              </p>
-              <h2 id="modal-title">{current.title}</h2>
-              <p className="modal-lede">{current.description[lang]}</p>
-              <div className="case-grid">
-                <article>
-                  <span>01 / {t.projects.problem}</span>
-                  <p>{current.problem[lang]}</p>
-                </article>
-                <article>
-                  <span>02 / {t.projects.approach}</span>
-                  <p>{current.solution[lang]}</p>
-                </article>
-                <article className="case-architecture">
-                  <span>03 / {t.projects.architecture}</span>
-                  <div>
-                    {current.architecture[lang].map((step, index) => (
-                      <div key={step} className="architecture-step">
-                        {index > 0 && <i aria-hidden="true">↓</i>}
-                        <b>{step}</b>
-                      </div>
-                    ))}
-                  </div>
-                </article>
-                <article>
-                  <span>04 / {t.projects.status}</span>
-                  <p>{current.note?.[lang]}</p>
-                </article>
-              </div>
-              {current.githubUrl && (
-                <a
-                  className="button button-primary"
-                  href={current.githubUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  {t.projects.viewRepo} <ArrowUpRight size={16} />
-                </a>
-              )}
-            </motion.div>
+            <div ref={dialogRef} className="modal-frame">
+              <CaseStudy ref={closeButtonRef} project={current} onClose={() => setSelected(null)} />
+            </div>
           </motion.div>
         )}
       </AnimatePresence>
