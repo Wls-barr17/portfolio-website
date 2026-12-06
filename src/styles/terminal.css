@@ -1,0 +1,215 @@
+/* ───────────── Terminal (theme-independent dark shell) ───────────── */
+.terminal,
+.blog-window {
+  position: relative;
+  display: block;
+  background: var(--term-bg);
+  border: 1px solid var(--term-border);
+  border-radius: 8px;
+  box-shadow:
+    var(--shadow),
+    inset 0 0 50px rgba(94, 143, 102, 0.04);
+  overflow: hidden;
+  color: var(--term-text);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.terminal-head {
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 16px;
+  border-bottom: 1px solid var(--term-border);
+  background: var(--term-head);
+  font: 11px var(--mono);
+  color: var(--term-dim);
+}
+
+.terminal-lights {
+  display: flex;
+  gap: 6px;
+}
+
+.terminal-lights i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #ff5f57;
+}
+
+.terminal-lights i:nth-child(2) {
+  background: #febc2e;
+}
+
+.terminal-lights i:nth-child(3) {
+  background: #28c840;
+}
+
+.terminal-live {
+  color: var(--term-hl);
+  font-size: 10px;
+}
+
+.terminal-dialog .terminal-live {
+  margin-right: 34px;
+}
+
+.terminal-body {
+  height: 400px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 16px 18px 18px;
+  font: 12.5px/1.65 var(--mono);
+  cursor: text;
+  scrollbar-width: thin;
+  scrollbar-color: #2b3631 transparent;
+}
+
+.t-line {
+  margin: 0 0 4px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.t-line p {
+  margin: 0;
+}
+
+.t-prompt {
+  color: var(--term-hl);
+  user-select: none;
+}
+
+.t-input {
+  color: #e6eee8;
+}
+
+.t-system {
+  color: var(--term-dim);
+}
+
+.t-error {
+  color: var(--term-err);
+}
+
+.t-hl {
+  color: var(--term-hl);
+}
+
+.t-dim {
+  color: var(--term-dim);
+}
+
+.t-ok {
+  color: #7ee08a;
+}
+
+.t-bar {
+  color: var(--term-hl);
+  letter-spacing: -1px;
+}
+
+.t-help p {
+  white-space: pre;
+}
+
+.t-ls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+}
+
+.t-dir {
+  color: var(--term-cyan);
+  font-weight: 500;
+}
+
+.t-line a {
+  color: var(--term-cyan);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.t-current {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.t-current input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: #e6eee8;
+  font: inherit;
+  caret-color: var(--term-hl);
+  padding: 0;
+}
+
+.t-current input::placeholder {
+  color: #4f5c55;
+}
+
+.t-neofetch {
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+  margin: 4px 0 8px;
+}
+
+.t-ascii {
+  margin: 0;
+  color: var(--term-hl);
+  font: 11px/1.25 var(--mono);
+  text-shadow: 0 0 12px rgba(184, 255, 85, 0.35);
+}
+
+.t-swatches {
+  display: flex;
+  gap: 0;
+  margin-top: 6px !important;
+}
+
+.t-swatches i {
+  width: 18px;
+  height: 10px;
+}
+
+.t-swatches i:nth-child(1) {
+  background: #b8ff55;
+}
+.t-swatches i:nth-child(2) {
+  background: #79dccc;
+}
+.t-swatches i:nth-child(3) {
+  background: #e9c766;
+}
+.t-swatches i:nth-child(4) {
+  background: #b9a2ff;
+}
+.t-swatches i:nth-child(5) {
+  background: #ff9c88;
+}
+
+@media (max-width: 680px) {
+  .terminal-body {
+    height: 340px;
+    font-size: 11.5px;
+    padding: 14px;
+  }
+  .t-neofetch {
+    flex-direction: column;
+    gap: 8px;
+  }
+  .t-ascii {
+    font-size: 9px;
+  }
+  .t-help p {
+    white-space: pre-wrap;
+  }
+}

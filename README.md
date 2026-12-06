@@ -30,13 +30,38 @@ Set `RESEND_API_KEY` in the Netlify site environment settings. The function send
 
 ## Content review notes
 
-- The original site included five generic project cards and six certifications without credential evidence. Those claims were removed.
+- Certifications, spoken languages, education and the timeline come from the résumé in `public/documents/`.
 - The public `outfitly-ai-telegram` repository currently exposes a README and `.gitignore`, not its described application source. Its card and case study identify that limitation explicitly.
 - Dated journey milestones and unsupported skill-level claims were removed. Focus bars are qualitative areas of interest, not proficiency scores.
 - The original site had conflicting LinkedIn URLs; the complete URL in its desktop page was retained. No WhatsApp URL or canonical domain was present.
 - `public/robots.txt` is included. Add a sitemap and canonical link after the actual production domain is known; no domain has been invented.
 - Resume and profile images are preserved under `public/`.
 
+## Features
+
+- **Three.js background** (`src/components/three/SceneBackground.tsx`): shader-driven wave field that ripples under the pointer, drifting particles and a wireframe core that moves with scroll. Lazy-loaded in its own chunk, paused when the tab is hidden, static when the user prefers reduced motion, and skipped if WebGL is unavailable.
+- **English / Spanish** (`src/i18n/`): UI strings live in `en.ts` / `es.ts` (`es` is type-checked against `en`); bilingual data uses `Localized<T>` fields. The choice is saved in `localStorage` and defaults to the browser language.
+- **Light / dark themes**: CSS tokens in `src/styles/tokens.css`; an inline script in `index.html` applies the saved theme before first paint.
+- **Interactive terminal**: in the hero and from anywhere with `Ctrl+K` (or `` ` ``). Try `help`, `neofetch`, `certs`, `langs`, `cd projects`, `theme light`, `lang es`. History with ↑/↓, Tab completion. Commands live in `src/components/terminal/commands.tsx`.
+
+## Project structure
+
+```
+src/
+  components/
+    layout/      Navbar, Footer
+    sections/    Hero, About, Profile, Principles, Skills, Projects, Exploring, Journey, Blog, Contact
+    terminal/    Terminal, commands, floating launcher
+    three/       WebGL background
+    ui/          SectionHeading, Reveal
+  context/       theme + language provider
+  data/          projects, profile (skills, certifications, languages, education, timeline), links
+  i18n/          en / es dictionaries
+  styles/        tokens, base, layout, terminal, sections
+```
+
+To link a certification to its credential page, add a `url` to its entry in `src/data/profile.ts`.
+
 ## Stack
 
-React · TypeScript · Vite · Framer Motion · Lucide · CSS · ESLint · Prettier · Netlify Functions · Resend
+React · TypeScript · Vite · Three.js · Framer Motion · Lucide · CSS · ESLint · Prettier · Netlify Functions · Resend

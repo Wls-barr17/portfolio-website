@@ -1,30 +1,51 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#080b0a" />
+    <meta name="theme-color" content="#070a09" />
+    <meta name="color-scheme" content="dark light" />
     <meta
       name="description"
-      content="Wilson Barrera is a Software Engineering student focused on backend development, APIs, databases and reliable systems."
+      content="Wilson Barrera is a Software Engineering student in Bogotá focused on backend development, APIs, mobile apps and computer vision."
     />
+    <meta name="author" content="Wilson Barrera" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Wilson Barrera | Software Engineer" />
     <meta
       property="og:description"
-      content="Software Engineering student focused on backend development, APIs and databases."
+      content="Software Engineering student focused on backend development, APIs, mobile apps and computer vision."
     />
+    <meta property="og:image" content="/images/profile1.png" />
     <meta name="twitter:card" content="summary" />
     <title>Wilson Barrera | Software Engineer</title>
     <link rel="icon" type="image/svg+xml" href="/logo.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
+    <script>
+      // Apply saved theme/language before first paint to avoid a flash.
+      (function () {
+        try {
+          var theme = localStorage.getItem('wb-theme');
+          if (theme !== 'light' && theme !== 'dark') {
+            theme = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+          }
+          document.documentElement.dataset.theme = theme;
+          var lang = localStorage.getItem('wb-lang');
+          if (lang === 'en' || lang === 'es') document.documentElement.lang = lang;
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body>
+    <noscript
+      >Wilson Barrera — Software Engineer. Please enable JavaScript to view this
+      portfolio.</noscript
+    >
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
