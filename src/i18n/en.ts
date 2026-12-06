@@ -2,7 +2,7 @@ export const en = {
   meta: {
     title: 'Wilson Barrera | Software Engineer',
     description:
-      'Wilson Barrera is a Software Engineering student in Bogotá focused on backend development, APIs, mobile apps and computer vision.',
+      'Wilson Barrera is a Software Engineering student in Colombia focused on backend development, APIs, mobile apps and computer vision.',
   },
   a11y: {
     skip: 'Skip to content',
@@ -27,7 +27,7 @@ export const en = {
   },
   hero: {
     role: 'Software Engineer',
-    location: 'Bogotá, Colombia',
+    location: 'Colombia',
     first: 'Wilson',
     last: 'Barrera',
     description:
@@ -42,7 +42,7 @@ export const en = {
     eyebrow: 'Who I am',
     title: 'Curious about what happens under the hood.',
     description:
-      "I'm Wilson, a Software Engineering student at Universidad Manuela Beltrán in Bogotá. I design backends, ship mobile apps and experiment with AI — always with clean, maintainable architecture in mind.",
+      "I'm Wilson, a Software Engineering student at Universidad Manuela Beltrán in Colombia. I design backends, ship mobile apps and experiment with AI — always with clean, maintainable architecture in mind.",
     story:
       'I enjoy understanding how systems work internally, designing clear solutions and steadily sharpening my problem-solving.',
     storyMuted:
@@ -59,7 +59,7 @@ export const en = {
       now: 'Currently',
     },
     factValues: {
-      base: 'Bogotá, CO',
+      base: 'Colombia',
       study: 'B.S. Software Eng.',
       since: '2023',
       now: 'Freelance dev',
@@ -92,6 +92,7 @@ export const en = {
     soft: 'Soft skills',
     native: 'Native',
     advanced: 'Advanced',
+    intermediate: 'Intermediate',
     softSkills: ['Effective communication', 'Fast learning', 'Adaptability', 'Teamwork'],
   },
   principles: {
@@ -232,7 +233,7 @@ export const en = {
     },
     whoami: 'wilson — software engineering student & backend developer',
     about:
-      'Software Engineering student (UMB, Bogotá). I build REST APIs with Spring Boot, Android apps with Kotlin and CV pipelines with YOLOv8. Always learning.',
+      'Software Engineering student (UMB, Colombia). I build REST APIs with Spring Boot, Android apps with Kotlin and CV pipelines with YOLOv8. Always learning.',
     themeSet: 'Theme set to',
     langSet: 'Language set to English.',
     opening: 'Opening',

@@ -44,9 +44,13 @@ export const certifications: Array<{ name: string; issuer?: string; year: string
     { name: 'Six Sigma Yellow Belt', year: '2024' },
   ];
 
+export type LanguageLevel = 'native' | 'advanced' | 'intermediate';
+
 export const spokenLanguages: Array<{
   name: Localized;
-  level: 'native' | 'advanced';
+  level: LanguageLevel;
+  /** Short level shown in the terminal, e.g. "B2+". */
+  short: Localized;
   detail: Localized;
   value: number;
   flag: string;
@@ -54,6 +58,7 @@ export const spokenLanguages: Array<{
   {
     name: { en: 'Spanish', es: 'Español' },
     level: 'native',
+    short: { en: 'native', es: 'nativo' },
     detail: { en: 'Mother tongue', es: 'Lengua materna' },
     value: 100,
     flag: 'ES',
@@ -61,16 +66,25 @@ export const spokenLanguages: Array<{
   {
     name: { en: 'English', es: 'Inglés' },
     level: 'advanced',
-    detail: { en: 'B2 · Cambridge First Certificate', es: 'B2 · Cambridge First Certificate' },
-    value: 78,
+    short: { en: 'B2+', es: 'B2+' },
+    detail: { en: 'B2+ · Cambridge First Certificate', es: 'B2+ · Cambridge First Certificate' },
+    value: 82,
     flag: 'EN',
+  },
+  {
+    name: { en: 'Italian', es: 'Italiano' },
+    level: 'intermediate',
+    short: { en: 'intermediate', es: 'intermedio' },
+    detail: { en: 'Intermediate', es: 'Intermedio' },
+    value: 55,
+    flag: 'IT',
   },
 ];
 
 export const education: Array<{ title: Localized; school: string; period: Localized }> = [
   {
     title: { en: 'B.S. in Software Engineering', es: 'Ingeniería de Software' },
-    school: 'Universidad Manuela Beltrán · Bogotá',
+    school: 'Universidad Manuela Beltrán · Colombia',
     period: { en: '2023 — Present', es: '2023 — Actualidad' },
   },
   {
@@ -129,7 +143,7 @@ export const timeline: Array<{
     hash: 'e47b2d0',
     year: '2025',
     kind: 'project',
-    title: { en: 'Home Management app + Outfitly bot', es: 'App Home Management + bot Outfitly' },
+    title: { en: 'HomeOS app + Outfitly bot', es: 'App HomeOS + bot Outfitly' },
     body: {
       en: 'Android app (Kotlin, Compose, MVVM) with a Spring Boot + Supabase backend and Gmail API reports; Telegram outfit assistant in Python.',
       es: 'App Android (Kotlin, Compose, MVVM) con backend Spring Boot + Supabase y reportes vía Gmail API; asistente de outfits en Telegram con Python.',
@@ -176,8 +190,8 @@ export const timeline: Array<{
     current: true,
     title: { en: 'Started Software Engineering', es: 'Inicio de Ingeniería de Software' },
     body: {
-      en: 'Universidad Manuela Beltrán, Bogotá. First shipped project: Slime Wars, a 2D local multiplayer game.',
-      es: 'Universidad Manuela Beltrán, Bogotá. Primer proyecto terminado: Slime Wars, un juego 2D multijugador local.',
+      en: 'Universidad Manuela Beltrán. First shipped project: Slime Wars, a 2D local multiplayer game.',
+      es: 'Universidad Manuela Beltrán. Primer proyecto terminado: Slime Wars, un juego 2D multijugador local.',
     },
   },
 ];

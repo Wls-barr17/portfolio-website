@@ -74,7 +74,7 @@ export function Navbar() {
         </a>
 
         <div className={`nav-links ${open ? 'nav-links-open' : ''}`} id="nav-links">
-          {navIds.map((id, i) => (
+          {navIds.map((id) => (
             <a
               key={id}
               href={`#${id}`}
@@ -82,7 +82,6 @@ export function Navbar() {
               className={active === id ? 'is-active' : ''}
               aria-current={active === id ? 'true' : undefined}
             >
-              <small>0{i + 1}</small>
               {t.nav[id]}
             </a>
           ))}

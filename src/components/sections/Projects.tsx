@@ -11,9 +11,9 @@ type Filter = 'All' | ProjectCategory;
 // Only offer filters that actually match at least one project.
 const filters: Filter[] = [
   'All',
-  ...(['Backend', 'AI', 'Mobile', 'Web', 'Game', 'University'] as ProjectCategory[]).filter((c) =>
-    projects.some((p) => p.categories.includes(c)),
-  ),
+  ...(
+    ['Backend', 'Mobile', 'AI', 'Web', 'Database', 'University', 'Extension'] as ProjectCategory[]
+  ).filter((c) => projects.some((p) => p.categories.includes(c))),
 ];
 
 export function Projects() {

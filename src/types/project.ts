@@ -1,7 +1,15 @@
 import type { Localized } from '../i18n';
 
 export type ProjectCategory =
-  'Backend' | 'Frontend' | 'Mobile' | 'Database' | 'AI' | 'University' | 'Game' | 'Web';
+  | 'Backend'
+  | 'Frontend'
+  | 'Mobile'
+  | 'Database'
+  | 'AI'
+  | 'University'
+  | 'Game'
+  | 'Web'
+  | 'Extension';
 
 export interface Project {
   id: string;

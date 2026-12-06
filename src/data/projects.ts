@@ -2,15 +2,53 @@ import type { Project } from '../types/project';
 
 export const projects: Project[] = [
   {
+    id: 'domiflow-transaction-system',
+    title: 'DomiFlow',
+    description: {
+      en: 'A delivery marketplace with a customer storefront, merchant and courier operations, and an admin CRM — backed by a transactional Spring Boot API.',
+      es: 'Marketplace de domicilios con tienda para clientes, operación para comercios y repartidores, y un CRM de administración — sobre una API transaccional en Spring Boot.',
+    },
+    technologies: ['Java 17', 'Spring Boot 3', 'React', 'PostgreSQL', 'Supabase', 'JWT'],
+    categories: ['Backend', 'Web', 'Database'],
+    githubUrl: 'https://github.com/Wls-barr17/domiflow-transaction-system',
+    featured: true,
+    problem: {
+      en: 'A delivery platform has to coordinate customers, merchants, couriers and administrators around the same orders, payments and inventory without inconsistencies.',
+      es: 'Una plataforma de domicilios debe coordinar clientes, comercios, repartidores y administradores sobre los mismos pedidos, pagos e inventario sin inconsistencias.',
+    },
+    solution: {
+      en: 'Role-based React app (customer, merchant, courier, CRM) on a Spring Boot REST API with JWT security and business rules in transactional services, over a PostgreSQL schema with constraints, triggers and views.',
+      es: 'App React por roles (cliente, comercio, repartidor, CRM) sobre una API REST en Spring Boot con seguridad JWT y reglas de negocio en servicios transaccionales, con un esquema PostgreSQL con restricciones, triggers y vistas.',
+    },
+    architecture: {
+      en: [
+        'React 18 + Vite (role-based routes)',
+        'Spring Boot REST API + JWT',
+        'Transactional services (JdbcTemplate)',
+        'PostgreSQL on Supabase',
+      ],
+      es: [
+        'React 18 + Vite (rutas por rol)',
+        'API REST Spring Boot + JWT',
+        'Servicios transaccionales (JdbcTemplate)',
+        'PostgreSQL en Supabase',
+      ],
+    },
+    note: {
+      en: 'Source is public. The schema covers identity, addresses, merchants, catalog, inventory, promotions, coupons, orders, payments, deliveries and ratings, with UML class and component diagrams. Demo merchants are fictional.',
+      es: 'El código es público. El esquema cubre identidad, direcciones, comercios, catálogo, inventario, promociones, cupones, pedidos, pagos, entregas y calificaciones, con diagramas UML de clases y componentes. Los comercios de demo son ficticios.',
+    },
+  },
+  {
     id: 'agroguardian-cattle-detection-model',
     title: 'AgroGuardian — Cattle Detection',
     year: '2026',
     description: {
-      en: 'A Python project for detecting, tracking and counting cattle in video, documented with YOLOv8 and DeepSORT.',
-      es: 'Proyecto en Python para detectar, rastrear y contar ganado en video, documentado con YOLOv8 y DeepSORT.',
+      en: 'A computer vision system that detects, tracks and counts cattle in video using YOLOv8 and DeepSORT.',
+      es: 'Sistema de visión por computador que detecta, rastrea y cuenta ganado en video con YOLOv8 y DeepSORT.',
     },
     technologies: ['Python', 'YOLOv8', 'DeepSORT', 'OpenCV', 'CUDA'],
-    categories: ['AI', 'Backend'],
+    categories: ['AI'],
     githubUrl: 'https://github.com/Wls-barr17/agroguardian-cattle-detection-model',
     featured: true,
     problem: {
@@ -18,8 +56,8 @@ export const projects: Project[] = [
       es: 'Contar ganado en video puede duplicar animales que cruzan el encuadre más de una vez.',
     },
     solution: {
-      en: 'The repository documents a video pipeline combining YOLOv8 detection, DeepSORT tracking, counting logic and annotated output.',
-      es: 'El repositorio documenta un pipeline de video que combina detección con YOLOv8, seguimiento con DeepSORT, lógica de conteo y salida anotada.',
+      en: 'A video pipeline combining YOLOv8 detection, DeepSORT tracking, counting logic and annotated output, with custom models evaluated on precision, recall and mAP50.',
+      es: 'Un pipeline de video que combina detección con YOLOv8, seguimiento con DeepSORT, lógica de conteo y salida anotada, con modelos propios evaluados con precision, recall y mAP50.',
     },
     architecture: {
       en: [
@@ -36,40 +74,84 @@ export const projects: Project[] = [
       ],
     },
     note: {
-      en: 'The project README documents this workflow. Its performance figures are omitted here because they are not independently verified.',
+      en: 'The project README documents this workflow. Performance figures are omitted here because they are not independently verified.',
       es: 'El README del proyecto documenta este flujo. Las métricas de rendimiento se omiten porque no han sido verificadas de forma independiente.',
     },
   },
   {
     id: 'homeos',
     title: 'HomeOS',
+    year: '2025',
     description: {
-      en: 'A web system described as comparing prices and promotions from nearby Ara and D1 markets using scraped market data.',
-      es: 'Sistema web descrito para comparar precios y promociones de mercados Ara y D1 cercanos usando datos obtenidos por scraping.',
+      en: 'A mobile app to run your household: maintenance, finances, laundry, budget comparison, shopping lists and monthly dashboards in one place.',
+      es: 'App móvil para gestionar el hogar: mantenimiento, finanzas, lavandería, comparación de presupuesto, listas y dashboards mensuales en un solo lugar.',
     },
-    technologies: [],
-    categories: ['Web'],
+    technologies: ['Kotlin', 'Jetpack Compose', 'Spring Boot', 'Supabase', 'Room', 'Retrofit'],
+    categories: ['Mobile', 'Backend'],
     githubUrl: 'https://github.com/Wls-barr17/HomeOS',
     featured: true,
     problem: {
-      en: 'The repository describes shoppers comparing prices and sales across nearby markets.',
-      es: 'El repositorio describe a compradores comparando precios y ofertas entre mercados cercanos.',
+      en: 'Household management is scattered across notes, spreadsheets and reminders: bills, repairs, laundry, groceries and budgets rarely live in one place.',
+      es: 'La gestión del hogar está dispersa en notas, hojas de cálculo y recordatorios: cuentas, reparaciones, lavandería, mercado y presupuestos casi nunca están en un solo lugar.',
     },
     solution: {
-      en: 'Its README describes a web system that gathers market data from Ara and D1 for price comparison.',
-      es: 'Su README describe un sistema web que reúne datos de Ara y D1 para comparar precios.',
+      en: 'An Android app with modules for finances, maintenance and repairs, laundry, lists and tracking, budget comparison and monthly dashboards, synced to a Spring Boot backend.',
+      es: 'Una app Android con módulos de finanzas, mantenimiento y reparaciones, lavandería, listas y seguimiento, comparación de presupuesto y dashboards mensuales, sincronizada con un backend en Spring Boot.',
     },
     architecture: {
-      en: ['Ara and D1 market data', 'Scraped prices and promotions', 'Web comparison system'],
+      en: [
+        'Android (Kotlin, Compose, MVVM)',
+        'Room local persistence',
+        'Retrofit → Spring Boot API',
+        'Supabase PostgreSQL + Gmail API reports',
+      ],
       es: [
-        'Datos de mercados Ara y D1',
-        'Precios y promociones por scraping',
-        'Sistema web de comparación',
+        'Android (Kotlin, Compose, MVVM)',
+        'Persistencia local con Room',
+        'Retrofit → API Spring Boot',
+        'Supabase PostgreSQL + reportes con Gmail API',
       ],
     },
     note: {
-      en: 'The public repository currently contains its README and .gitignore; application source code is not visible there, so implementation details could not be verified.',
-      es: 'El repositorio público contiene por ahora su README y .gitignore; el código fuente no es visible, así que los detalles de implementación no pudieron verificarse.',
+      en: 'Stack as described on my résumé. The public repository does not yet contain the application source.',
+      es: 'Stack según mi hoja de vida. El repositorio público aún no contiene el código fuente de la app.',
+    },
+  },
+  {
+    id: 'bullying-reporting-system',
+    title: 'BullyBlock UMB',
+    description: {
+      en: 'A support and case-reporting platform for the Universidad Manuela Beltrán community, with a private student portal and a staff CRM.',
+      es: 'Plataforma de apoyo y reporte de casos para la comunidad de la Universidad Manuela Beltrán, con un portal privado para estudiantes y un CRM para el equipo.',
+    },
+    technologies: ['Java', 'Spring Boot', 'JavaScript', 'MySQL', 'Docker'],
+    categories: ['University', 'Web', 'Backend'],
+    githubUrl: 'https://github.com/Wls-barr17/bullying-reporting-system',
+    problem: {
+      en: 'Students need a safe, confidential way to report bullying and campus safety concerns — and staff need a structured way to follow up.',
+      es: 'Los estudiantes necesitan una forma segura y confidencial de reportar acoso y problemas de seguridad — y el equipo necesita una forma ordenada de hacer seguimiento.',
+    },
+    solution: {
+      en: 'Confidential reports with private tracking codes, counseling appointments, a staff CRM to assign cases and export CSVs, and an admin-only role panel.',
+      es: 'Reportes confidenciales con código privado de seguimiento, citas de orientación, un CRM para asignar casos y exportar CSV, y un panel de roles solo para administradores.',
+    },
+    architecture: {
+      en: [
+        'Student portal + staff CRM',
+        'Spring Boot API (role checks)',
+        'MySQL database',
+        'Docker Compose',
+      ],
+      es: [
+        'Portal estudiantil + CRM',
+        'API Spring Boot (control de roles)',
+        'Base de datos MySQL',
+        'Docker Compose',
+      ],
+    },
+    note: {
+      en: 'Source is public and runs with Docker Compose (frontend, Spring Boot API and MySQL). Includes light and dark themes.',
+      es: 'El código es público y corre con Docker Compose (frontend, API Spring Boot y MySQL). Incluye temas claro y oscuro.',
     },
   },
   {
@@ -77,8 +159,8 @@ export const projects: Project[] = [
     title: 'Outfitly AI Telegram',
     year: '2025',
     description: {
-      en: 'A Telegram outfit-suggestion bot using weather data and per-user style preferences.',
-      es: 'Bot de Telegram que sugiere outfits usando datos del clima y preferencias de estilo por usuario.',
+      en: 'A Telegram bot that suggests outfits from the weather and each user’s style preferences.',
+      es: 'Bot de Telegram que sugiere outfits según el clima y las preferencias de estilo de cada usuario.',
     },
     technologies: ['Python', 'Telegram Bot API', 'Weather API'],
     categories: ['Backend', 'AI'],
@@ -88,8 +170,8 @@ export const projects: Project[] = [
       es: 'Ayudar a las personas a elegir qué ponerse según el clima y sus preferencias de estilo.',
     },
     solution: {
-      en: 'A Telegram bot with weather-aware suggestions, preference management and independent sessions per user.',
-      es: 'Un bot de Telegram con sugerencias según el clima, gestión de preferencias y sesiones independientes por usuario.',
+      en: 'Weather-aware suggestions, preference management and independent sessions per user, with bot logic, external queries and recommendations kept separate.',
+      es: 'Sugerencias según el clima, gestión de preferencias y sesiones independientes por usuario, separando la lógica del bot, las consultas externas y las recomendaciones.',
     },
     architecture: {
       en: [
@@ -106,136 +188,77 @@ export const projects: Project[] = [
       ],
     },
     note: {
-      en: 'The public repository currently contains documentation only; implementation details could not be verified from published source files.',
-      es: 'El repositorio público contiene por ahora solo documentación; los detalles de implementación no pudieron verificarse con archivos fuente publicados.',
+      en: 'The public repository currently contains documentation; implementation details could not be verified from published source files.',
+      es: 'El repositorio público contiene por ahora documentación; los detalles de implementación no pudieron verificarse con archivos fuente publicados.',
     },
   },
   {
-    id: 'music-fetch-app',
-    title: 'Music Fetch App',
+    id: 'gym-scanner-model',
+    title: 'Gym Scanner',
     description: {
-      en: 'An Android music app with authentication, music browsing and streaming, integrated with Firebase and Firestore.',
-      es: 'App Android de música con autenticación, exploración y streaming, integrada con Firebase y Firestore.',
+      en: 'A mobile app that scans gym equipment and tells you which exercises you can do with it — and lets you build your own routines if your gym has no app.',
+      es: 'App móvil que escanea los implementos del gimnasio y te indica qué ejercicios puedes hacer con ellos — y te deja crear tus rutinas si tu gym no tiene app propia.',
     },
-    technologies: ['Java', 'Android', 'Firebase', 'Firestore', 'Volley'],
-    categories: ['Mobile', 'Backend'],
-    githubUrl: 'https://github.com/Wls-barr17/music-fetch-app',
+    technologies: ['Mobile', 'Computer Vision'],
+    categories: ['Mobile', 'AI'],
+    // Add githubUrl: 'https://github.com/Wls-barr17/gym-scanner-model' once the repository is public.
     problem: {
-      en: 'A mobile music app with account access and music content as its focus.',
-      es: 'Una app móvil de música centrada en el acceso con cuenta y el contenido musical.',
+      en: 'Many gyms have no app of their own, and beginners often don’t know what a machine is for or how to use it in a routine.',
+      es: 'Muchos gimnasios no tienen app propia, y quien empieza a menudo no sabe para qué sirve una máquina ni cómo incluirla en una rutina.',
     },
     solution: {
-      en: 'An Android application using Firebase Authentication, Firestore and Volley networking.',
-      es: 'Aplicación Android con Firebase Authentication, Firestore y red con Volley.',
+      en: 'Point the camera at a piece of equipment, recognise it, get suggested exercises, and save them into custom routines.',
+      es: 'Apuntas la cámara a un implemento, la app lo reconoce, te sugiere ejercicios y puedes guardarlos en rutinas personalizadas.',
+    },
+    architecture: {
+      en: ['Camera scan', 'Equipment recognition model', 'Exercise suggestions', 'Custom routines'],
+      es: [
+        'Escaneo con cámara',
+        'Modelo de reconocimiento de implementos',
+        'Sugerencia de ejercicios',
+        'Rutinas personalizadas',
+      ],
+    },
+    note: {
+      en: 'The repository is not public yet, so no GitHub link is shown.',
+      es: 'El repositorio aún no es público, por eso no se muestra el enlace a GitHub.',
+    },
+  },
+  {
+    id: 'chrome-task-extension',
+    title: 'Chrome Task Extension',
+    description: {
+      en: 'A free, open-source Chrome extension to organize bookmarks into categorized grids — add links by hand or import whole bookmark folders as titled cells.',
+      es: 'Extensión de Chrome gratuita y open source para organizar marcadores en cuadrículas por categoría — agrega enlaces a mano o importa carpetas completas de marcadores como celdas con título.',
+    },
+    technologies: ['Chrome Extension', 'JavaScript'],
+    categories: ['Extension', 'Web'],
+    githubUrl: 'https://github.com/Wls-barr17/chrome-task-extension',
+    problem: {
+      en: 'Browser bookmarks quickly turn into long, hard-to-scan lists, and grid-style organizers make you rebuild everything by hand.',
+      es: 'Los marcadores del navegador se vuelven listas largas y difíciles de recorrer, y los organizadores en cuadrícula te obligan a reconstruir todo a mano.',
+    },
+    solution: {
+      en: 'A grid-style start page: add bookmarks manually, or import existing bookmark folders so each folder becomes a titled section with direct link cells.',
+      es: 'Un tablero en cuadrícula tipo página de inicio: agrega marcadores manualmente o importa tus carpetas existentes para que cada carpeta sea una sección con título y celdas de acceso directo.',
     },
     architecture: {
       en: [
-        'Android app (Java)',
-        'Firebase Authentication',
-        'Firestore music data',
-        'Volley networking',
+        'Chrome bookmarks API',
+        'Folder → titled section import',
+        'Grid of link cells',
+        'Local storage',
       ],
       es: [
-        'App Android (Java)',
-        'Firebase Authentication',
-        'Datos musicales en Firestore',
-        'Red con Volley',
+        'API de marcadores de Chrome',
+        'Importación carpeta → sección',
+        'Cuadrícula de enlaces',
+        'Almacenamiento local',
       ],
     },
     note: {
-      en: 'The repository includes Android application source. Its README lists an activity-based architecture.',
-      es: 'El repositorio incluye el código fuente de la app Android. Su README describe una arquitectura basada en activities.',
-    },
-  },
-  {
-    id: 'slime-wars-game',
-    title: 'Slime Wars',
-    year: '2023',
-    description: {
-      en: 'A local two-player arena fighting game built with GameMaker Studio 2 and GML.',
-      es: 'Juego de pelea local para dos jugadores hecho con GameMaker Studio 2 y GML.',
-    },
-    technologies: ['GameMaker Studio 2', 'GML', 'Aseprite'],
-    categories: ['Game'],
-    githubUrl: 'https://github.com/Wls-barr17/slime-wars-game',
-    problem: {
-      en: 'Create a compact local multiplayer game where two players can move, fight and compete in an arena.',
-      es: 'Crear un juego multijugador local compacto donde dos jugadores se muevan, peleen y compitan en una arena.',
-    },
-    solution: {
-      en: 'Movement, hitboxes, attacks, health, power-ups, particles, audio and round restarts, organized as independent systems.',
-      es: 'Movimiento, hitboxes, ataques, vida, power-ups, partículas, audio y reinicio de rondas, organizados como sistemas independientes.',
-    },
-    architecture: {
-      en: [
-        'GameMaker Studio 2',
-        'Movement and collision systems',
-        'Combat and health systems',
-        'Power-ups and rounds',
-      ],
-      es: [
-        'GameMaker Studio 2',
-        'Sistemas de movimiento y colisión',
-        'Sistemas de combate y vida',
-        'Power-ups y rondas',
-      ],
-    },
-    note: {
-      en: 'The repository includes the GameMaker project. Its README says gameplay screenshots are still to be added.',
-      es: 'El repositorio incluye el proyecto de GameMaker. Su README indica que faltan capturas del juego.',
-    },
-  },
-  {
-    id: 'university-bullying-reporting-system',
-    title: 'University Bullying Reporting System',
-    description: {
-      en: 'A university-focused website for bullying case reporting, with forum and appointment features.',
-      es: 'Sitio web universitario para reportar casos de acoso, con foro y gestión de citas.',
-    },
-    technologies: ['PHP', 'SQL', 'HTML', 'CSS', 'JavaScript'],
-    categories: ['University', 'Web', 'Backend'],
-    githubUrl: 'https://github.com/Wls-barr17/university-bullying-reporting-system',
-    problem: {
-      en: 'Students should be able to report and discuss bullying cases at their university.',
-      es: 'Los estudiantes deberían poder reportar y conversar sobre casos de acoso en su universidad.',
-    },
-    solution: {
-      en: 'The published files include pages and handlers for reports, login, forums and appointments.',
-      es: 'Los archivos publicados incluyen páginas y handlers para reportes, login, foros y citas.',
-    },
-    architecture: {
-      en: ['HTML, CSS and JavaScript pages', 'PHP handlers', 'SQL data file'],
-      es: ['Páginas HTML, CSS y JavaScript', 'Handlers en PHP', 'Archivo de datos SQL'],
-    },
-    note: {
-      en: 'Based on the repository description and visible file list; a deployed system has not been verified.',
-      es: 'Basado en la descripción del repositorio y sus archivos visibles; no se ha verificado un sistema desplegado.',
-    },
-  },
-  {
-    id: 'parche-me',
-    title: 'PARche.me',
-    description: {
-      en: 'Project details are pending a public repository link.',
-      es: 'Los detalles del proyecto están pendientes de un enlace público al repositorio.',
-    },
-    technologies: [],
-    categories: [],
-    problem: {
-      en: 'Project details are not available from the provided repository URL.',
-      es: 'Los detalles no están disponibles en la URL de repositorio proporcionada.',
-    },
-    solution: {
-      en: 'The description will be added once a working public repository link is available.',
-      es: 'La descripción se agregará cuando haya un enlace público funcional.',
-    },
-    architecture: {
-      en: ['Details pending verification'],
-      es: ['Detalles pendientes de verificación'],
-    },
-    note: {
-      en: 'The supplied GitHub URL returned a 404, so no GitHub button is shown until the link is corrected.',
-      es: 'La URL de GitHub proporcionada devolvió 404, así que no se muestra botón hasta corregir el enlace.',
+      en: 'Open source. The repository is public but its source code has not been published yet.',
+      es: 'Open source. El repositorio es público pero su código fuente aún no se ha publicado.',
     },
   },
 ];

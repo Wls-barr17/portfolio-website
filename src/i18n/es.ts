@@ -4,7 +4,7 @@ export const es: Dictionary = {
   meta: {
     title: 'Wilson Barrera | Ingeniero de Software',
     description:
-      'Wilson Barrera es estudiante de Ingeniería de Software en Bogotá, enfocado en desarrollo backend, APIs, apps móviles y visión por computador.',
+      'Wilson Barrera es estudiante de Ingeniería de Software en Colombia, enfocado en desarrollo backend, APIs, apps móviles y visión por computador.',
   },
   a11y: {
     skip: 'Saltar al contenido',
@@ -29,7 +29,7 @@ export const es: Dictionary = {
   },
   hero: {
     role: 'Ingeniero de Software',
-    location: 'Bogotá, Colombia',
+    location: 'Colombia',
     first: 'Wilson',
     last: 'Barrera',
     description:
@@ -44,7 +44,7 @@ export const es: Dictionary = {
     eyebrow: 'Quién soy',
     title: 'Curioso por lo que pasa debajo del capó.',
     description:
-      'Soy Wilson, estudiante de Ingeniería de Software en la Universidad Manuela Beltrán en Bogotá. Diseño backends, desarrollo apps móviles y experimento con IA — siempre pensando en una arquitectura limpia y mantenible.',
+      'Soy Wilson, estudiante de Ingeniería de Software en la Universidad Manuela Beltrán en Colombia. Diseño backends, desarrollo apps móviles y experimento con IA — siempre pensando en una arquitectura limpia y mantenible.',
     story:
       'Disfruto entender cómo funcionan los sistemas por dentro, diseñar soluciones claras y mejorar constantemente mi forma de resolver problemas.',
     storyMuted:
@@ -61,7 +61,7 @@ export const es: Dictionary = {
       now: 'Actualmente',
     },
     factValues: {
-      base: 'Bogotá, CO',
+      base: 'Colombia',
       study: 'Ing. de Software',
       since: '2023',
       now: 'Dev freelance',
@@ -94,6 +94,7 @@ export const es: Dictionary = {
     soft: 'Habilidades blandas',
     native: 'Nativo',
     advanced: 'Avanzado',
+    intermediate: 'Intermedio',
     softSkills: [
       'Comunicación efectiva',
       'Aprendizaje rápido',
@@ -239,7 +240,7 @@ export const es: Dictionary = {
     },
     whoami: 'wilson — estudiante de ingeniería de software y desarrollador backend',
     about:
-      'Estudiante de Ingeniería de Software (UMB, Bogotá). Construyo APIs REST con Spring Boot, apps Android con Kotlin y pipelines de visión con YOLOv8. Siempre aprendiendo.',
+      'Estudiante de Ingeniería de Software (UMB, Colombia). Construyo APIs REST con Spring Boot, apps Android con Kotlin y pipelines de visión con YOLOv8. Siempre aprendiendo.',
     themeSet: 'Tema cambiado a',
     langSet: 'Idioma cambiado a español.',
     opening: 'Abriendo',

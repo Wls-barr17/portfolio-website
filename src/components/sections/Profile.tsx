@@ -71,7 +71,7 @@ export function Profile() {
                 <div className="lang-info">
                   <p>
                     <b>{l.name[lang]}</b>
-                    <span>{l.level === 'native' ? t.profile.native : t.profile.advanced}</span>
+                    <span>{t.profile[l.level]}</span>
                   </p>
                   <motion.div
                     className="lang-track"

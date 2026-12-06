@@ -82,8 +82,8 @@ export function neofetch(): Render {
           <Hl>stack</Hl>: Java · Spring · Kotlin · Python
         </p>
         <p>
-          <Hl>{lang === 'es' ? 'idiomas' : 'langs'}</Hl>: ES ({t.profile.native.toLowerCase()}) · EN
-          (B2)
+          <Hl>{lang === 'es' ? 'idiomas' : 'langs'}</Hl>:{' '}
+          {spokenLanguages.map((l) => `${l.flag} (${l.short[lang]})`).join(' · ')}
         </p>
         <p>
           <Hl>status</Hl>: <span className="t-ok">{t.hero.availability.toLowerCase()}</span>
@@ -187,8 +187,7 @@ export function runCommand(raw: string, api: TerminalApi): CommandResult {
                 {'█'.repeat(Math.round(l.value / 10))}
                 <span className="t-dim">{'░'.repeat(10 - Math.round(l.value / 10))}</span>
               </span>{' '}
-              {l.level === 'native' ? t.profile.native : t.profile.advanced}{' '}
-              <Dim>· {l.detail[lang]}</Dim>
+              {t.profile[l.level]} <Dim>· {l.detail[lang]}</Dim>
             </p>
           ))}
         </div>
